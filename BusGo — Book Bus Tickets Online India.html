@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)file:///C:/Users/Vijayashree/Downloads/busgo_website.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BusGo — Book Bus Tickets Online India</title>
+<link href="./BusGo — Book Bus Tickets Online India_files/css2" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f172a;
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --blue-light:#eff6ff;
+  --blue-mid:#dbeafe;
+  --orange:#f97316;
+  --orange-light:#fff7ed;
+  --green:#16a34a;
+  --green-light:#f0fdf4;
+  --red:#dc2626;
+  --gray-50:#f8fafc;
+  --gray-100:#f1f5f9;
+  --gray-200:#e2e8f0;
+  --gray-400:#94a3b8;
+  --gray-500:#64748b;
+  --gray-700:#334155;
+  --gray-900:#0f172a;
+  --white:#ffffff;
+  --radius:10px;
+  --shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--gray-900);background:#fff;min-height:100vh}
+
+/* ---- NAV ---- */
+nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-200);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:38px;height:38px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo-text{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-0.5px}
+.logo-text span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{text-decoration:none;color:var(--gray-500);font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px;transition:all 0.15s}
+.nav-links a:hover{color:var(--navy);background:var(--gray-100)}
+.nav-cta{background:var(--blue);color:#fff!important;border-radius:8px;padding:8px 18px!important}
+.nav-cta:hover{background:var(--blue-dark)!important;color:#fff!important}
+
+/* ---- PAGES ---- */
+.page{display:none}
+.page.active{display:block}
+
+/* ---- HERO ---- */
+.hero{background:var(--navy);padding:80px 2rem 0;overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.3) 0%,transparent 70%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,#fff,transparent)}
+.hero-inner{max-width:1200px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.2);border:1px solid rgba(37,99,235,0.3);color:#93c5fd;border-radius:20px;padding:6px 16px;font-size:13px;font-weight:500;margin-bottom:24px}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px;letter-spacing:-1px}
+.hero h1 span{color:#60a5fa}
+.hero-sub{color:#94a3b8;font-size:18px;max-width:560px;margin:0 auto 48px;line-height:1.6}
+.hero-stats{display:flex;justify-content:center;gap:48px;margin-bottom:56px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:28px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.hero-stat-label{font-size:13px;color:#64748b;margin-top:2px}
+
+/* ---- SEARCH BOX ---- */
+.search-wrap{max-width:1200px;margin:0 auto;padding:0 2rem}
+.search-box{background:#fff;border-radius:20px;padding:28px 32px;box-shadow:var(--shadow-lg);margin-top:-60px;position:relative;z-index:10;border:1px solid var(--gray-200)}
+.search-grid{display:grid;grid-template-columns:1fr auto 1fr 180px 160px 160px auto;gap:12px;align-items:end;margin-bottom:0}
+.sfield{display:flex;flex-direction:column;gap:6px}
+.sfield label{font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.8px}
+.sfield select,.sfield input{border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:12px 14px;font-size:15px;font-weight:500;color:var(--gray-900);font-family:'Inter',sans-serif;background:#fff;width:100%;transition:border-color 0.15s;appearance:none;-webkit-appearance:none}
+.sfield select:focus,.sfield input:focus{outline:none;border-color:var(--blue)}
+.swap-btn{width:42px;height:46px;border-radius:50%;border:1.5px solid var(--blue);background:var(--blue-light);color:var(--blue);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;align-self:flex-end;flex-shrink:0}
+.swap-btn:hover{background:var(--blue);color:#fff}
+.search-btn{background:var(--blue);color:#fff;border:none;border-radius:var(--radius);padding:12px 28px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;height:46px;transition:background 0.2s;align-self:flex-end}
+.search-btn:hover{background:var(--blue-dark)}
+.popular-routes{margin-top:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pr-label{font-size:12px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap}
+.route-pill{background:var(--blue-light);color:var(--blue-dark);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--blue-mid);transition:all 0.15s;white-space:nowrap}
+.route-pill:hover{background:var(--blue);color:#fff}
+
+/* ---- FEATURES SECTION ---- */
+.features{padding:80px 2rem;background:var(--gray-50)}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.section-title{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--navy);margin-bottom:16px;letter-spacing:-0.5px}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.feat-card{background:#fff;border-radius:16px;padding:28px;border:1px solid var(--gray-200);transition:box-shadow 0.2s}
+.feat-card:hover{box-shadow:var(--shadow)}
+.feat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px}
+.feat-card h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.feat-card p{font-size:14px;color:var(--gray-500);line-height:1.6}
+
+/* ---- POPULAR ROUTES SECTION ---- */
+.routes-section{padding:80px 2rem;background:#fff}
+.routes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.route-card{border-radius:14px;padding:20px;cursor:pointer;border:1px solid var(--gray-200);transition:all 0.2s;position:relative;overflow:hidden}
+.route-card::before{content:'';position:absolute;top:0;right:0;width:80px;height:80px;border-radius:50%;opacity:0.08}
+.route-card:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+.route-card-cities{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.route-card-info{font-size:13px;color:var(--gray-500)}
+.route-card-price{font-size:20px;font-weight:800;color:var(--blue);margin-top:12px}
+
+/* ---- RESULTS PAGE ---- */
+.results-header{background:var(--navy);padding:20px 2rem}
+.results-header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.results-title{font-size:20px;font-weight:700;color:#fff;display:flex;align-items:center;gap:12px}
+.results-meta{font-size:13px;color:#94a3b8}
+.results-body{max-width:1200px;margin:0 auto;padding:32px 2rem;display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.filter-panel{background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:20px;position:sticky;top:88px}
+.filter-panel h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--gray-200)}
+.filter-group{margin-bottom:20px}
+.filter-group h4{font-size:12px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px}
+.filter-opt{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer;font-size:14px;color:var(--gray-700)}
+.filter-opt input{accent-color:var(--blue)}
+.bus-list{display:flex;flex-direction:column;gap:16px}
+.bus-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:16px;padding:24px;cursor:pointer;transition:all 0.2s}
+.bus-card:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+.bus-card.selected{border-color:var(--blue);background:var(--blue-light)}
+.bus-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.bus-operator{font-size:17px;font-weight:700;color:var(--navy)}
+.bus-subtype{font-size:13px;color:var(--gray-500);margin-top:2px}
+.bus-price-wrap{text-align:right}
+.bus-price{font-size:26px;font-weight:800;color:var(--blue);line-height:1}
+.bus-price-label{font-size:12px;color:var(--gray-400);margin-top:2px}
+.bus-times-row{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.time-block{text-align:center}
+.time-big{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-0.5px}
+.time-city{font-size:12px;color:var(--gray-400)}
+.dur-block{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.dur-line{width:100%;height:1px;background:var(--gray-200);position:relative}
+.dur-line::before,.dur-line::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--gray-200);position:absolute;top:-2.5px}
+.dur-line::before{left:-3px}.dur-line::after{right:-3px}
+.dur-text{font-size:13px;color:var(--gray-500);font-weight:500}
+.bus-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tag{font-size:11px;padding:4px 10px;border-radius:8px;font-weight:600}
+.tag-ac{background:#dcfce7;color:#15803d}
+.tag-wifi{background:#dbeafe;color:#1d4ed8}
+.tag-meal{background:#fef9c3;color:#92400e}
+.tag-usb{background:#f3e8ff;color:#6b21a8}
+.tag-live{background:#fee2e2;color:#dc2626}
+.seats-badge{font-size:12px;font-weight:600;color:#dc2626}
+.select-bus-btn{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s}
+.select-bus-btn:hover{background:var(--blue-dark)}
+
+/* ---- CHECKOUT ---- */
+.checkout-wrap{max-width:1100px;margin:0 auto;padding:36px 2rem;display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+.checkout-main{}
+.co-section{background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:24px;margin-bottom:20px}
+.co-section h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.co-section h3 .step-num{width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.three{grid-template-columns:1fr 1fr 1fr}
+.fgroup{display:flex;flex-direction:column;gap:6px}
+.fgroup.full{grid-column:1/-1}
+.fgroup label{font-size:12px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.5px}
+.fgroup input,.fgroup select{border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:11px 14px;font-size:15px;color:var(--gray-900);font-family:'Inter',sans-serif;background:#fff;width:100%;transition:border-color 0.15s;appearance:none}
+.fgroup input:focus,.fgroup select:focus{outline:none;border-color:var(--blue)}
+
+/* SEAT MAP */
+.seat-map-wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:320px}
+.seat{height:44px;border-radius:8px;border:1.5px solid var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.15s;color:var(--gray-400)}
+.seat.avail:hover,.seat.chosen{background:var(--blue);border-color:var(--blue);color:#fff}
+.seat.taken{background:var(--gray-100);color:var(--gray-200);cursor:not-allowed;border-color:var(--gray-100)}
+.seat.aisle{background:transparent;border-color:transparent;cursor:default}
+.seat-legend{display:flex;gap:20px;font-size:13px;color:var(--gray-500);margin-bottom:18px}
+.sleg{display:flex;align-items:center;gap:6px}
+.sleg-dot{width:14px;height:14px;border-radius:4px}
+
+/* PAYMENT */
+.pay-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.pay-opt{border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:14px 10px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:var(--gray-500);transition:all 0.15s}
+.pay-opt .pay-icon{font-size:22px;display:block;margin-bottom:6px}
+.pay-opt.active{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+
+/* SIDEBAR */
+.co-sidebar{}
+.trip-card{background:var(--navy);border-radius:16px;padding:24px;color:#fff;margin-bottom:16px}
+.trip-card-route{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.trip-city-name{font-size:20px;font-weight:800;letter-spacing:-0.5px}
+.trip-arrow{color:#60a5fa;font-size:20px}
+.trip-details tr td{padding:6px 0;font-size:13px}
+.trip-details td:first-child{color:#64748b;width:110px}
+.trip-details td:last-child{color:#e2e8f0;font-weight:600}
+.price-breakdown{background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:20px;margin-bottom:16px}
+.price-breakdown h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px}
+.pb-row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid var(--gray-100);color:var(--gray-500)}
+.pb-row:last-child{border:none;padding-top:12px;font-size:16px;font-weight:800;color:var(--navy)}
+.pb-row .pb-val{color:var(--gray-900)}
+.pb-row.total .pb-val{color:var(--blue)}
+.pay-now-btn{width:100%;background:var(--blue);color:#fff;border:none;border-radius:var(--radius);padding:16px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s;margin-top:4px}
+.pay-now-btn:hover{background:var(--blue-dark)}
+.secure-note{text-align:center;font-size:12px;color:var(--gray-400);margin-top:10px}
+
+/* SUCCESS */
+.success-wrap{max-width:680px;margin:60px auto;padding:0 2rem}
+.success-card{background:#fff;border-radius:20px;border:1px solid var(--gray-200);overflow:hidden;box-shadow:var(--shadow-lg)}
+.success-header{background:var(--navy);padding:32px;text-align:center;color:#fff}
+.success-icon{width:72px;height:72px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 16px}
+.success-header h2{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:8px}
+.success-header p{color:#94a3b8;font-size:15px}
+.success-ref{padding:28px 32px;background:var(--blue-light);border-bottom:1px solid var(--blue-mid);text-align:center}
+.ref-label{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.ref-num{font-size:32px;font-weight:900;color:var(--navy);letter-spacing:4px;font-family:'Syne',sans-serif}
+.ticket-details{padding:28px 32px}
+.ticket-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--gray-100);font-size:15px}
+.ticket-row:last-child{border:none}
+.ticket-label{color:var(--gray-500)}
+.ticket-val{font-weight:600;color:var(--navy)}
+.success-actions{padding:0 32px 32px;display:flex;gap:12px}
+.btn-outline{flex:1;border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:var(--radius);padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s}
+.btn-outline:hover{background:var(--blue-light)}
+.btn-solid{flex:1;background:var(--blue);color:#fff;border:none;border-radius:var(--radius);padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s}
+.btn-solid:hover{background:var(--blue-dark)}
+
+/* FOOTER */
+footer{background:var(--navy);color:#94a3b8;padding:48px 2rem 24px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo-text{color:#fff;font-size:24px}
+.footer-brand p{font-size:14px;line-height:1.7;margin-top:12px;max-width:280px}
+.footer-col h4{font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:14px}
+.footer-col a{display:block;font-size:14px;color:#64748b;text-decoration:none;margin-bottom:8px;transition:color 0.15s}
+.footer-col a:hover{color:#94a3b8}
+.footer-bottom{border-top:1px solid #1e293b;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;flex-wrap:wrap;gap:10px}
+.footer-badges{display:flex;gap:8px}
+.fbadge{background:#1e293b;border-radius:6px;padding:4px 12px;font-size:11px;font-weight:600;color:#64748b}
+
+/* ---- BREADCRUMB ---- */
+.breadcrumb{background:var(--gray-50);border-bottom:1px solid var(--gray-200);padding:12px 2rem}
+.breadcrumb-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-400)}
+.breadcrumb a{color:var(--blue);text-decoration:none;cursor:pointer}
+.breadcrumb span{color:var(--gray-400)}
+
+/* ---- PROGRESS BAR ---- */
+.progress-bar{background:var(--navy);padding:16px 2rem}
+.progress-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:0}
+.prog-step{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.prog-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid #1e293b;color:#64748b;background:var(--navy);z-index:1}
+.prog-dot.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.prog-dot.active{background:#fff;border-color:#fff;color:var(--navy)}
+.prog-label{font-size:11px;color:#64748b;font-weight:500;white-space:nowrap}
+.prog-label.active{color:#fff}
+.prog-line{width:80px;height:2px;background:#1e293b;margin-bottom:18px}
+.prog-line.done{background:var(--blue)}
+
+@media(max-width:900px){
+  .search-grid{grid-template-columns:1fr auto 1fr;flex-wrap:wrap}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .routes-grid{grid-template-columns:1fr 1fr}
+  .results-body{grid-template-columns:1fr}
+  .filter-panel{position:static}
+  .checkout-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .search-grid{grid-template-columns:1fr}
+  .swap-btn{width:36px;height:36px}
+  .features-grid{grid-template-columns:1fr}
+  .routes-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage(&#39;pg-home&#39;)">
+      <div class="logo-icon">🚌</div>
+      <span class="logo-text">Bus<span>Go</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">My bookings</a>
+      <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Offers</a>
+      <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Help</a>
+      <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#" class="nav-cta">Sign in</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="pg-home" class="page active">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🇮🇳 India's most trusted bus booking platform</div>
+      <h1>Travel smarter,<br><span>every kilometre.</span></h1>
+      <p class="hero-sub">Book bus tickets to 3,500+ destinations across India. Live seat tracking, instant confirmation, no hidden fees.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">3,500+</div><div class="hero-stat-label">Destinations</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">1.2Cr+</div><div class="hero-stat-label">Happy travellers</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Bus operators</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">4.8★</div><div class="hero-stat-label">App rating</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-wrap" style="padding-top:0">
+    <div class="search-box">
+      <div class="search-grid">
+        <div class="sfield">
+          <label>From</label>
+          <select id="from-city">
+            <option value="">Select departure city</option>
+            <optgroup label="Tamil Nadu">
+              <option>Chennai</option><option>Coimbatore</option><option>Madurai</option><option>Salem</option><option>Trichy</option><option>Tirunelveli</option><option>Erode</option><option>Vellore</option><option>Thanjavur</option><option>Dindigul</option><option>Nagercoil</option><option>Karur</option>
+            </optgroup>
+            <optgroup label="Karnataka">
+              <option>Bengaluru</option><option>Mysuru</option><option>Hubli</option><option>Mangaluru</option><option>Belagavi</option><option>Tumkur</option>
+            </optgroup>
+            <optgroup label="Maharashtra">
+              <option>Mumbai</option><option>Pune</option><option>Nagpur</option><option>Nashik</option><option>Aurangabad</option><option>Solapur</option>
+            </optgroup>
+            <optgroup label="Andhra Pradesh &amp; Telangana">
+              <option>Hyderabad</option><option>Visakhapatnam</option><option>Vijayawada</option><option>Tirupati</option><option>Guntur</option><option>Rajahmundry</option>
+            </optgroup>
+            <optgroup label="Kerala">
+              <option>Kochi</option><option>Thiruvananthapuram</option><option>Kozhikode</option><option>Thrissur</option><option>Palakkad</option>
+            </optgroup>
+            <optgroup label="Delhi &amp; North">
+              <option>Delhi</option><option>Jaipur</option><option>Agra</option><option>Lucknow</option><option>Varanasi</option><option>Chandigarh</option><option>Amritsar</option><option>Dehradun</option>
+            </optgroup>
+            <optgroup label="Gujarat">
+              <option>Ahmedabad</option><option>Surat</option><option>Vadodara</option><option>Rajkot</option>
+            </optgroup>
+            <optgroup label="West Bengal &amp; East">
+              <option>Kolkata</option><option>Siliguri</option><option>Bhubaneswar</option><option>Guwahati</option>
+            </optgroup>
+            <optgroup label="Madhya Pradesh">
+              <option>Bhopal</option><option>Indore</option><option>Jabalpur</option>
+            </optgroup>
+          </select>
+        </div>
+        <button class="swap-btn" onclick="swapCities()" title="Swap cities">⇌</button>
+        <div class="sfield">
+          <label>To</label>
+          <select id="to-city">
+            <option value="">Select destination city</option>
+            <optgroup label="Tamil Nadu">
+              <option>Chennai</option><option>Coimbatore</option><option>Madurai</option><option>Salem</option><option>Trichy</option><option>Tirunelveli</option><option>Erode</option><option>Vellore</option><option>Thanjavur</option><option>Dindigul</option><option>Nagercoil</option><option>Karur</option>
+            </optgroup>
+            <optgroup label="Karnataka">
+              <option>Bengaluru</option><option>Mysuru</option><option>Hubli</option><option>Mangaluru</option><option>Belagavi</option><option>Tumkur</option>
+            </optgroup>
+            <optgroup label="Maharashtra">
+              <option>Mumbai</option><option>Pune</option><option>Nagpur</option><option>Nashik</option><option>Aurangabad</option><option>Solapur</option>
+            </optgroup>
+            <optgroup label="Andhra Pradesh &amp; Telangana">
+              <option>Hyderabad</option><option>Visakhapatnam</option><option>Vijayawada</option><option>Tirupati</option><option>Guntur</option><option>Rajahmundry</option>
+            </optgroup>
+            <optgroup label="Kerala">
+              <option>Kochi</option><option>Thiruvananthapuram</option><option>Kozhikode</option><option>Thrissur</option><option>Palakkad</option>
+            </optgroup>
+            <optgroup label="Delhi &amp; North">
+              <option>Delhi</option><option>Jaipur</option><option>Agra</option><option>Lucknow</option><option>Varanasi</option><option>Chandigarh</option><option>Amritsar</option><option>Dehradun</option>
+            </optgroup>
+            <optgroup label="Gujarat">
+              <option>Ahmedabad</option><option>Surat</option><option>Vadodara</option><option>Rajkot</option>
+            </optgroup>
+            <optgroup label="West Bengal &amp; East">
+              <option>Kolkata</option><option>Siliguri</option><option>Bhubaneswar</option><option>Guwahati</option>
+            </optgroup>
+            <optgroup label="Madhya Pradesh">
+              <option>Bhopal</option><option>Indore</option><option>Jabalpur</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="sfield">
+          <label>Journey date</label>
+          <input type="date" id="journey-date" min="2026-06-30">
+        </div>
+        <div class="sfield">
+          <label>Passengers</label>
+          <select id="pax">
+            <option value="1">1 Passenger</option>
+            <option value="2">2 Passengers</option>
+            <option value="3">3 Passengers</option>
+            <option value="4">4 Passengers</option>
+            <option value="5">5 Passengers</option>
+            <option value="6">6 Passengers</option>
+          </select>
+        </div>
+        <div class="sfield">
+          <label>Bus type</label>
+          <select id="bus-type">
+            <option>Any type</option>
+            <option>AC Sleeper</option>
+            <option>Non-AC Sleeper</option>
+            <option>AC Seater</option>
+            <option>Volvo / Luxury</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="goResults()">Search buses →</button>
+      </div>
+      <div class="popular-routes">
+        <span class="pr-label">Popular:</span>
+        <span class="route-pill" onclick="setRoute(&#39;Chennai&#39;,&#39;Bengaluru&#39;)">Chennai → Bengaluru</span>
+        <span class="route-pill" onclick="setRoute(&#39;Madurai&#39;,&#39;Chennai&#39;)">Madurai → Chennai</span>
+        <span class="route-pill" onclick="setRoute(&#39;Coimbatore&#39;,&#39;Bengaluru&#39;)">Coimbatore → Bengaluru</span>
+        <span class="route-pill" onclick="setRoute(&#39;Mumbai&#39;,&#39;Pune&#39;)">Mumbai → Pune</span>
+        <span class="route-pill" onclick="setRoute(&#39;Hyderabad&#39;,&#39;Bengaluru&#39;)">Hyderabad → Bengaluru</span>
+        <span class="route-pill" onclick="setRoute(&#39;Delhi&#39;,&#39;Jaipur&#39;)">Delhi → Jaipur</span>
+        <span class="route-pill" onclick="setRoute(&#39;Kochi&#39;,&#39;Thiruvananthapuram&#39;)">Kochi → TVM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="section-inner">
+      <div class="section-tag">Why BusGo</div>
+      <div class="section-title">Built for Indian travellers</div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff">🛡️</div>
+          <h3>100% secure payments</h3>
+          <p>Every transaction is SSL encrypted. UPI, cards, net banking — all accepted.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#f0fdf4">💸</div>
+          <h3>Lowest price guarantee</h3>
+          <p>We compare 500+ operators in real time. No hidden fees, no surprise charges.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#fff7ed">📱</div>
+          <h3>M-ticket on WhatsApp</h3>
+          <p>Your ticket is sent instantly via email and WhatsApp. No printout needed.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#fdf4ff">🔄</div>
+          <h3>Easy cancellations</h3>
+          <p>Cancel up to 2 hours before departure. Refund to original source within 5–7 days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular routes -->
+  <div class="routes-section">
+    <div class="section-inner">
+      <div class="section-tag">Top routes</div>
+      <div class="section-title">Most booked this week</div>
+      <div class="routes-grid">
+        <div class="route-card" onclick="setRoute(&#39;Chennai&#39;,&#39;Bengaluru&#39;);goResults()" style="background:linear-gradient(135deg,#eff6ff,#dbeafe)">
+          <div class="route-card-cities">Chennai → Bengaluru</div>
+          <div class="route-card-info">~9h 30m · 30+ buses daily</div>
+          <div class="route-card-price">From ₹449</div>
+        </div>
+        <div class="route-card" onclick="setRoute(&#39;Hyderabad&#39;,&#39;Bengaluru&#39;);goResults()" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">
+          <div class="route-card-cities">Hyderabad → Bengaluru</div>
+          <div class="route-card-info">~10h · 25+ buses daily</div>
+          <div class="route-card-price">From ₹599</div>
+        </div>
+        <div class="route-card" onclick="setRoute(&#39;Mumbai&#39;,&#39;Pune&#39;);goResults()" style="background:linear-gradient(135deg,#fff7ed,#fed7aa)">
+          <div class="route-card-cities">Mumbai → Pune</div>
+          <div class="route-card-info">~3h · 50+ buses daily</div>
+          <div class="route-card-price">From ₹299</div>
+        </div>
+        <div class="route-card" onclick="setRoute(&#39;Delhi&#39;,&#39;Jaipur&#39;);goResults()" style="background:linear-gradient(135deg,#fdf4ff,#e9d5ff)">
+          <div class="route-card-cities">Delhi → Jaipur</div>
+          <div class="route-card-info">~5h · 40+ buses daily</div>
+          <div class="route-card-price">From ₹349</div>
+        </div>
+        <div class="route-card" onclick="setRoute(&#39;Coimbatore&#39;,&#39;Bengaluru&#39;);goResults()" style="background:linear-gradient(135deg,#fef9c3,#fde68a)">
+          <div class="route-card-cities">Coimbatore → Bengaluru</div>
+          <div class="route-card-info">~8h · 20+ buses daily</div>
+          <div class="route-card-price">From ₹399</div>
+        </div>
+        <div class="route-card" onclick="setRoute(&#39;Kochi&#39;,&#39;Thiruvananthapuram&#39;);goResults()" style="background:linear-gradient(135deg,#ecfdf5,#a7f3d0)">
+          <div class="route-card-cities">Kochi → Trivandrum</div>
+          <div class="route-card-info">~4h · 35+ buses daily</div>
+          <div class="route-card-price">From ₹249</div>
+        </div>
+        <div class="route-card" onclick="setRoute(&#39;Bengaluru&#39;,&#39;Madurai&#39;);goResults()" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">
+          <div class="route-card-cities">Bengaluru → Madurai</div>
+          <div class="route-card-info">~10h · 22+ buses daily</div>
+          <div class="route-card-price">From ₹499</div>
+        </div>
+        <div class="route-card" onclick="setRoute(&#39;Ahmedabad&#39;,&#39;Mumbai&#39;);goResults()" style="background:linear-gradient(135deg,#f0f9ff,#bae6fd)">
+          <div class="route-card-cities">Ahmedabad → Mumbai</div>
+          <div class="route-card-info">~9h · 18+ buses daily</div>
+          <div class="route-card-price">From ₹549</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text" style="font-family:&#39;Syne&#39;,sans-serif;font-size:22px;font-weight:800;color:#fff">Bus<span style="color:#60a5fa">Go</span></div>
+          <p>India's most trusted online bus ticketing platform. 3,500+ routes, 500+ operators, 1.2 crore happy travellers and counting.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">About us</a>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Careers</a>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Press</a>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Help centre</a>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Cancellation policy</a>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Refund policy</a>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Contact us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Terms of use</a>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Privacy policy</a>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Cookie policy</a>
+          <a href="file:///C:/Users/Vijayashree/Downloads/busgo_website.html#">Accessibility</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BusGo Technologies Pvt Ltd. All rights reserved.</span>
+        <div class="footer-badges">
+          <span class="fbadge">🔒 SSL Secure</span>
+          <span class="fbadge">✅ RBI Compliant</span>
+          <span class="fbadge">🏆 NASSCOM Member</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== RESULTS PAGE ========== -->
+<div id="pg-results" class="page">
+  <div class="breadcrumb">
+    <div class="breadcrumb-inner">
+      <a onclick="showPage(&#39;pg-home&#39;)">Home</a><span>›</span>
+      <span id="bc-route">Chennai → Bengaluru</span>
+    </div>
+  </div>
+  <div class="results-header">
+    <div class="results-header-inner">
+      <div>
+        <div class="results-title">
+          <span id="r-route">Chennai → Bengaluru</span>
+        </div>
+        <div class="results-meta" id="r-meta">Sat, 29 Jun · 1 passenger · 8 buses found</div>
+      </div>
+      <button onclick="showPage(&#39;pg-home&#39;)" style="background:#1e293b;color:#94a3b8;border:none;border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer;font-family:&#39;Inter&#39;,sans-serif">← Modify search</button>
+    </div>
+  </div>
+
+  <div class="results-body">
+    <div class="filter-panel">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <h4>Bus type</h4>
+        <label class="filter-opt"><input type="checkbox" checked=""> AC Sleeper</label>
+        <label class="filter-opt"><input type="checkbox" checked=""> Non-AC Sleeper</label>
+        <label class="filter-opt"><input type="checkbox" checked=""> AC Seater</label>
+        <label class="filter-opt"><input type="checkbox" checked=""> Volvo / Luxury</label>
+      </div>
+      <div class="filter-group">
+        <h4>Departure time</h4>
+        <label class="filter-opt"><input type="checkbox" checked=""> Before 6 AM</label>
+        <label class="filter-opt"><input type="checkbox" checked=""> 6 AM – 12 PM</label>
+        <label class="filter-opt"><input type="checkbox" checked=""> 12 PM – 6 PM</label>
+        <label class="filter-opt"><input type="checkbox" checked=""> After 6 PM</label>
+      </div>
+      <div class="filter-group">
+        <h4>Amenities</h4>
+        <label class="filter-opt"><input type="checkbox"> AC only</label>
+        <label class="filter-opt"><input type="checkbox"> WiFi</label>
+        <label class="filter-opt"><input type="checkbox"> Charging point</label>
+        <label class="filter-opt"><input type="checkbox"> Meals included</label>
+      </div>
+      <div class="filter-group">
+        <h4>Price range</h4>
+        <input type="range" min="200" max="2000" value="2000" style="width:100%;accent-color:var(--blue)" oninput="document.getElementById(&#39;price-val&#39;).textContent=&#39;₹&#39;+this.value">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-400);margin-top:4px"><span>₹200</span><span id="price-val">₹2000</span></div>
+      </div>
+    </div>
+
+    <div class="bus-list" id="bus-list">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ========== CHECKOUT PAGE ========== -->
+<div id="pg-checkout" class="page">
+  <div class="breadcrumb">
+    <div class="breadcrumb-inner">
+      <a onclick="showPage(&#39;pg-home&#39;)">Home</a><span>›</span>
+      <a onclick="showPage(&#39;pg-results&#39;)" id="bc-route2">Chennai → Bengaluru</a><span>›</span>
+      <span>Checkout</span>
+    </div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-inner">
+      <div class="prog-step"><div class="prog-dot done">✓</div><div class="prog-label">Search</div></div>
+      <div class="prog-line done"></div>
+      <div class="prog-step"><div class="prog-dot done">✓</div><div class="prog-label">Select bus</div></div>
+      <div class="prog-line done"></div>
+      <div class="prog-step"><div class="prog-dot active">3</div><div class="prog-label active">Checkout</div></div>
+      <div class="prog-line"></div>
+      <div class="prog-step"><div class="prog-dot">4</div><div class="prog-label">Confirm</div></div>
+    </div>
+  </div>
+
+  <div class="checkout-wrap">
+    <div class="checkout-main">
+
+      <div class="co-section">
+        <h3><span class="step-num">1</span> Select your seat</h3>
+        <div class="seat-legend">
+          <div class="sleg"><div class="sleg-dot" style="background:var(--blue)"></div> Your selection</div>
+          <div class="sleg"><div class="sleg-dot" style="background:var(--gray-100);border:1px solid var(--gray-200)"></div> Booked</div>
+          <div class="sleg"><div class="sleg-dot" style="background:#fff;border:1px solid var(--gray-200)"></div> Available</div>
+        </div>
+        <div style="background:var(--gray-50);border-radius:12px;padding:20px;display:inline-block;margin-bottom:16px">
+          <div style="text-align:center;font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--gray-200)">🚌 Driver — Front</div>
+          <div class="seat-map-wrap" id="seat-map"></div>
+          <div style="text-align:center;font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--gray-200)">Rear</div>
+        </div>
+        <div style="font-size:14px;color:var(--gray-500)">Seats chosen: <strong id="chosen-seats-txt" style="color:var(--navy)">None selected</strong></div>
+      </div>
+
+      <div class="co-section">
+        <h3><span class="step-num">2</span> Passenger details</h3>
+        <div class="form-row">
+          <div class="fgroup"><label>First name</label><input type="text" id="p-fname" placeholder="Ravi"></div>
+          <div class="fgroup"><label>Last name</label><input type="text" id="p-lname" placeholder="Kumar"></div>
+        </div>
+        <div class="form-row three">
+          <div class="fgroup"><label>Age</label><input type="text" id="p-age" placeholder="28"></div>
+          <div class="fgroup"><label>Gender</label><select id="p-gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="fgroup"><label>ID type</label><select><option>Aadhaar</option><option>PAN card</option><option>Passport</option><option>Voter ID</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="fgroup"><label>Mobile number</label><input type="tel" id="p-phone" placeholder="+91 9876543210"></div>
+          <div class="fgroup"><label>Email address</label><input type="email" id="p-email" placeholder="you@email.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="fgroup full" style="grid-column:1/-1"><label>Pickup point</label>
+            <select><option>Chennai — Koyambedu CMBT (Main Bus Terminal)</option><option>Chennai — Tambaram Bus Stand</option><option>Chennai — Guindy Bus Stop</option><option>Chennai Central Railway Station</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="co-section">
+        <h3><span class="step-num">3</span> Payment method</h3>
+        <div class="pay-opts">
+          <div class="pay-opt active" onclick="selPay(this)"><span class="pay-icon">📱</span>UPI</div>
+          <div class="pay-opt" onclick="selPay(this)"><span class="pay-icon">💳</span>Card</div>
+          <div class="pay-opt" onclick="selPay(this)"><span class="pay-icon">🏦</span>Net banking</div>
+          <div class="pay-opt" onclick="selPay(this)"><span class="pay-icon">👛</span>Wallets</div>
+        </div>
+        <div style="background:var(--gray-50);border-radius:var(--radius);padding:16px">
+          <div class="fgroup"><label>UPI ID</label><input type="text" placeholder="yourname@okicici"></div>
+          <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+            <span style="background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer">📲 PhonePe</span>
+            <span style="background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer">💚 Google Pay</span>
+            <span style="background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer">🅿️ Paytm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="co-sidebar">
+      <div class="trip-card">
+        <div class="trip-card-route">
+          <span class="trip-city-name" id="co-from">Chennai</span>
+          <span class="trip-arrow">→</span>
+          <span class="trip-city-name" id="co-to">Bengaluru</span>
+        </div>
+        <table class="trip-details" style="width:100%">
+          <tbody><tr><td>Operator</td><td id="co-op">SRS Travels</td></tr>
+          <tr><td>Bus type</td><td id="co-type">AC Sleeper</td></tr>
+          <tr><td>Departure</td><td id="co-dep">21:00, 29 Jun</td></tr>
+          <tr><td>Arrival</td><td id="co-arr">06:30, 30 Jun</td></tr>
+          <tr><td>Duration</td><td id="co-dur">9h 30m</td></tr>
+          <tr><td>Seats</td><td id="co-seats">—</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="price-breakdown">
+        <h4>Price breakdown</h4>
+        <div class="pb-row"><span>Base fare</span><span class="pb-val" id="pb-base">₹799</span></div>
+        <div class="pb-row"><span>Convenience fee</span><span class="pb-val">₹49</span></div>
+        <div class="pb-row"><span>GST (5%)</span><span class="pb-val" id="pb-gst">₹42</span></div>
+        <div class="pb-row"><span>Discount</span><span class="pb-val" style="color:var(--green)">−₹0</span></div>
+        <div class="pb-row total"><span>Total payable</span><span class="pb-val" id="pb-total">₹890</span></div>
+      </div>
+
+      <div style="background:var(--green-light);border:1px solid #bbf7d0;border-radius:12px;padding:14px;margin-bottom:16px;font-size:13px">
+        <strong style="color:var(--green)">🎫 Have a promo code?</strong>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input type="text" placeholder="Enter code" style="border:1px solid #86efac;border-radius:8px;padding:8px 12px;font-size:13px;flex:1;font-family:&#39;Inter&#39;,sans-serif">
+          <button style="background:var(--green);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer">Apply</button>
+        </div>
+      </div>
+
+      <button class="pay-now-btn" onclick="goSuccess()">Pay <span id="pay-btn-total">₹890</span> &amp; confirm →</button>
+      <div class="secure-note">🔒 Secured by 256-bit SSL encryption · PCI-DSS compliant</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SUCCESS PAGE ========== -->
+<div id="pg-success" class="page">
+  <div class="success-wrap">
+    <div class="success-card">
+      <div class="success-header">
+        <div class="success-icon">✅</div>
+        <h2>Booking confirmed!</h2>
+        <p>Your ticket is on its way to your email and WhatsApp.</p>
+      </div>
+      <div class="success-ref">
+        <div class="ref-label">Booking reference</div>
+        <div class="ref-num" id="ref-num">BUS-7291-CNBG</div>
+        <div style="font-size:13px;color:var(--blue-dark);margin-top:6px;font-weight:500">Show this at boarding · Valid till departure</div>
+      </div>
+      <div class="ticket-details">
+        <div class="ticket-row"><span class="ticket-label">Route</span><span class="ticket-val" id="s-route">Chennai → Bengaluru</span></div>
+        <div class="ticket-row"><span class="ticket-label">Operator</span><span class="ticket-val" id="s-op">SRS Travels</span></div>
+        <div class="ticket-row"><span class="ticket-label">Departure</span><span class="ticket-val" id="s-dep">21:00, 29 Jun 2026</span></div>
+        <div class="ticket-row"><span class="ticket-label">Seat(s)</span><span class="ticket-val" id="s-seats">A3, A4</span></div>
+        <div class="ticket-row"><span class="ticket-label">Passenger</span><span class="ticket-val" id="s-pax">Ravi Kumar</span></div>
+        <div class="ticket-row"><span class="ticket-label">Amount paid</span><span class="ticket-val" id="s-amt" style="color:var(--blue)">₹890</span></div>
+      </div>
+      <div class="success-actions">
+        <button class="btn-outline">📥 Download ticket</button>
+        <button class="btn-outline">📲 Share on WhatsApp</button>
+        <button class="btn-solid" onclick="showPage(&#39;pg-home&#39;)">Book another trip</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px;font-size:14px;color:var(--gray-500)">
+      Need help? Call <strong style="color:var(--navy)">1800-123-4567</strong> (toll free, 24/7)
+    </div>
+  </div>
+</div>
+
+<script>
+var buses=[
+  {id:1,op:'SRS Travels',sub:'Volvo AC Multi-Axle Sleeper',price:799,dep:'21:00',arr:'06:30',dur:'9h 30m',tags:['AC','WiFi','USB'],seats:9},
+  {id:2,op:'KPN Travels',sub:'Non-AC Sleeper',price:550,dep:'22:30',arr:'07:00',dur:'8h 30m',tags:['Meals'],seats:22},
+  {id:3,op:'Orange Travels',sub:'Volvo AC Sleeper Premium',price:1199,dep:'20:00',arr:'05:30',dur:'9h 30m',tags:['AC','WiFi','Meals','USB'],seats:4},
+  {id:4,op:'Parveen Travels',sub:'AC Seater (2+2)',price:650,dep:'23:00',arr:'08:30',dur:'9h 30m',tags:['AC','USB'],seats:18},
+  {id:5,op:'TNSTC Express',sub:'Government — Non-AC Seater',price:449,dep:'19:30',arr:'05:00',dur:'9h 30m',tags:[],seats:35},
+  {id:6,op:'VRL Travels',sub:'Volvo AC Sleeper',price:899,dep:'20:30',arr:'06:00',dur:'9h 30m',tags:['AC','WiFi'],seats:12},
+  {id:7,op:'Chartered Speed',sub:'AC Semi-Sleeper',price:699,dep:'22:00',arr:'07:30',dur:'9h 30m',tags:['AC'],seats:6},
+  {id:8,op:'Greenline',sub:'AC Luxury Coach',price:1499,dep:'21:30',arr:'07:00',dur:'9h 30m',tags:['AC','WiFi','Meals','USB'],seats:3},
+];
+var selBus=buses[0],selSeats=[];
+
+function tagClass(t){return{AC:'tag-ac',WiFi:'tag-wifi',Meals:'tag-meal',USB:'tag-usb'}[t]||'tag-ac';}
+
+function renderBuses(){
+  var html='';
+  buses.forEach(function(b){
+    var tagHtml=b.tags.map(function(t){return'<span class="tag '+tagClass(t)+'">'+t+'</span>';}).join('');
+    var seatColor=b.seats<=5?'var(--red)':b.seats<=10?'var(--orange)':'var(--green)';
+    html+='<div class="bus-card" id="bc-'+b.id+'" onclick="pickBus('+b.id+')">'
+      +'<div class="bus-card-top"><div><div class="bus-operator">'+b.op+'</div><div class="bus-subtype">'+b.sub+'</div></div>'
+      +'<div class="bus-price-wrap"><div class="bus-price">₹'+b.price.toLocaleString('en-IN')+'</div><div class="bus-price-label">per seat</div></div></div>'
+      +'<div class="bus-times-row">'
+      +'<div class="time-block"><div class="time-big">'+b.dep+'</div><div class="time-city" id="bc-fc-'+b.id+'">Loading</div></div>'
+      +'<div class="dur-block"><div class="dur-text">'+b.dur+'</div><div class="dur-line"></div></div>'
+      +'<div class="time-block"><div class="time-big">'+b.arr+'</div><div class="time-city" id="bc-tc-'+b.id+'">Loading</div></div>'
+      +'</div>'
+      +'<div class="bus-tags"><div style="display:flex;gap:6px;flex-wrap:wrap">'+tagHtml+'<span style="color:'+seatColor+';font-size:12px;font-weight:600">'+b.seats+' seats left</span></div>'
+      +'<button class="select-bus-btn" onclick="event.stopPropagation();pickBus('+b.id+');goCheckout()">Select seats →</button></div>'
+      +'</div>';
+  });
+  document.getElementById('bus-list').innerHTML=html;
+  var fc=document.getElementById('from-city').value||'Chennai';
+  var tc=document.getElementById('to-city').value||'Bengaluru';
+  buses.forEach(function(b){
+    var fEl=document.getElementById('bc-fc-'+b.id);
+    var tEl=document.getElementById('bc-tc-'+b.id);
+    if(fEl)fEl.textContent=fc;
+    if(tEl)tEl.textContent=tc;
+  });
+}
+
+function pickBus(id){
+  selBus=buses.find(function(b){return b.id===id;})||buses[0];
+  document.querySelectorAll('.bus-card').forEach(function(c){c.classList.remove('selected');});
+  document.getElementById('bc-'+id).classList.add('selected');
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function swapCities(){
+  var f=document.getElementById('from-city'),t=document.getElementById('to-city');
+  var tmp=f.value;f.value=t.value;t.value=tmp;
+}
+
+function setRoute(from,to){
+  var f=document.getElementById('from-city'),t=document.getElementById('to-city');
+  for(var i=0;i<f.options.length;i++){if(f.options[i].text===from)f.selectedIndex=i;}
+  for(var i=0;i<t.options.length;i++){if(t.options[i].text===to)t.selectedIndex=i;}
+}
+
+function goResults(){
+  var from=document.getElementById('from-city').value||'Chennai';
+  var to=document.getElementById('to-city').value||'Bengaluru';
+  if(!from){alert('Select a departure city');return;}
+  if(!to){alert('Select a destination city');return;}
+  if(from===to){alert('Departure and destination cannot be the same');return;}
+  var route=from+' → '+to;
+  document.getElementById('r-route').textContent=route;
+  document.getElementById('bc-route').textContent=route;
+  document.getElementById('bc-route2').textContent=route;
+  var d=document.getElementById('journey-date').value;
+  var pax=document.getElementById('pax').value;
+  var dd=d?new Date(d):new Date();
+  var ds=dd.toDateString().slice(0,10);
+  document.getElementById('r-meta').textContent=ds+' · '+pax+' passenger'+(pax>1?'s':'')+' · '+buses.length+' buses found';
+  renderBuses();
+  selBus=buses[0];selSeats=[];
+  document.getElementById('co-from').textContent=from;
+  document.getElementById('co-to').textContent=to;
+  showPage('pg-results');
+}
+
+function goCheckout(){
+  document.getElementById('co-op').textContent=selBus.op;
+  document.getElementById('co-type').textContent=selBus.sub;
+  document.getElementById('co-dep').textContent=selBus.dep;
+  document.getElementById('co-arr').textContent=selBus.arr;
+  document.getElementById('co-dur').textContent=selBus.dur;
+  buildSeatMap();
+  selSeats=[];
+  updatePricing();
+  showPage('pg-checkout');
+}
+
+function buildSeatMap(){
+  var grid=document.getElementById('seat-map');
+  var booked=[2,5,9,13,16,20,24];
+  var labels=['A1','A2','','A3','A4','B1','B2','','B3','B4','C1','C2','','C3','C4','D1','D2','','D3','D4','E1','E2','','E3','E4','F1','F2','','F3','F4'];
+  grid.innerHTML='';
+  labels.forEach(function(l,i){
+    var s=document.createElement('div');
+    if(l===''){s.className='seat aisle';}
+    else if(booked.indexOf(i)>=0){s.className='seat taken';s.textContent=l;}
+    else{
+      s.className='seat avail';s.textContent=l;
+      s.onclick=function(){
+        var idx=selSeats.indexOf(l);
+        if(idx>=0){selSeats.splice(idx,1);s.classList.remove('chosen');}
+        else{selSeats.push(l);s.classList.add('chosen');}
+        document.getElementById('chosen-seats-txt').textContent=selSeats.length?selSeats.join(', '):'None selected';
+        document.getElementById('co-seats').textContent=selSeats.length?selSeats.join(', '):'—';
+        updatePricing();
+      };
+    }
+    grid.appendChild(s);
+  });
+}
+
+function updatePricing(){
+  var n=Math.max(1,selSeats.length);
+  var base=selBus.price*n;
+  var gst=Math.round(base*0.05);
+  var total=base+49+gst;
+  document.getElementById('pb-base').textContent='₹'+base.toLocaleString('en-IN');
+  document.getElementById('pb-gst').textContent='₹'+gst;
+  document.getElementById('pb-total').textContent='₹'+total.toLocaleString('en-IN');
+  document.getElementById('pay-btn-total').textContent='₹'+total.toLocaleString('en-IN');
+}
+
+function selPay(el){
+  document.querySelectorAll('.pay-opt').forEach(function(p){p.classList.remove('active');});
+  el.classList.add('active');
+}
+
+function goSuccess(){
+  var fname=document.getElementById('p-fname').value;
+  var lname=document.getElementById('p-lname').value;
+  var phone=document.getElementById('p-phone').value;
+  if(!fname){alert('Enter passenger first name');return;}
+  if(!phone){alert('Enter mobile number');return;}
+  if(!selSeats.length){alert('Select at least one seat');return;}
+  var ref='BUS-'+Math.floor(1000+Math.random()*9000)+'-'+(document.getElementById('co-from').textContent.slice(0,2)+document.getElementById('co-to').textContent.slice(0,2)).toUpperCase();
+  document.getElementById('ref-num').textContent=ref;
+  document.getElementById('s-route').textContent=document.getElementById('co-from').textContent+' → '+document.getElementById('co-to').textContent;
+  document.getElementById('s-op').textContent=selBus.op;
+  document.getElementById('s-dep').textContent=selBus.dep;
+  document.getElementById('s-seats').textContent=selSeats.join(', ');
+  document.getElementById('s-pax').textContent=(fname+' '+(lname||'')).trim();
+  document.getElementById('s-amt').textContent=document.getElementById('pb-total').textContent;
+  showPage('pg-success');
+}
+
+// defaults
+document.getElementById('journey-date').min=new Date().toISOString().split('T')[0];
+document.getElementById('journey-date').value=new Date().toISOString().split('T')[0];
+setRoute('Chennai','Bengaluru');
+</script>
+
+
+</body></html>
